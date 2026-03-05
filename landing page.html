@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AccomLib – Rental Platform MVP</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f5f6fa;
+color:#333;
+}
+
+h1,h2,h3,h4{
+font-family:'Montserrat',sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:rgba(0,0,0,0.75);
+color:white;
+z-index:1000;
+}
+
+.navbar ul{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.navbar button{
+padding:8px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#27ae60;
+color:white;
+}
+
+/* HERO */
+.hero{
+height:95vh;
+background:url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c") center/cover no-repeat;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding-top:80px;
+}
+
+.hero h1{
+font-size:52px;
+max-width:900px;
+margin-bottom:30px;
+font-weight:700;
+}
+
+.hero span{color:#ff5a5f}
+
+/* SEARCH */
+.search-container{
+background:white;
+padding:18px;
+border-radius:8px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+width:75%;
+}
+
+.search-container input,
+.search-container select{
+padding:12px;
+border:1px solid #ddd;
+flex:1;
+min-width:150px;
+}
+
+.search-btn{
+background:#27ae60;
+color:white;
+border:none;
+padding:12px 20px;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* PROPERTY TYPES */
+.types{
+background:#f7f8fa;
+padding:100px 60px;
+text-align:center;
+}
+
+.types-title{
+font-size:36px;
+margin-bottom:60px;
+}
+
+.types-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+max-width:1200px;
+margin:auto;
+}
+
+.type-card{
+height:220px;
+background-size:cover;
+background-position:center;
+border-radius:12px;
+position:relative;
+overflow:hidden;
+cursor:pointer;
+transition:0.4s;
+}
+
+.type-card:hover{
+transform:scale(1.05);
+}
+
+.type-overlay{
+position:absolute;
+bottom:0;
+width:100%;
+padding:25px;
+background:linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+color:white;
+text-align:left;
+}
+
+.type-overlay h3{
+font-size:20px;
+margin-bottom:5px;
+}
+
+.type-overlay p{
+font-size:14px;
+color:#ddd;
+}
+
+/* SECTION */
+.section{
+padding:80px 60px;
+}
+
+.section h2{
+margin-bottom:40px;
+font-size:32px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+/* PROPERTY CARD */
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{transform:translateY(-8px)}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-body{padding:20px}
+
+.location{font-size:14px;color:#777;margin:5px 0}
+
+.price{
+color:#ff5a5f;
+font-weight:bold;
+margin:10px 0;
+}
+
+.features{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+color:#555;
+}
+
+/* LANDLORD SECTION */
+.landlord{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.landlord h2{margin-bottom:20px}
+
+.landlord button{
+padding:14px 28px;
+background:#27ae60;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+background:#0b0b0b;
+color:#d0d0d0;
+padding:100px 60px 50px 60px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr 1.5fr;
+gap:50px;
+margin-bottom:60px;
+}
+
+.footer h3{
+color:white;
+margin-bottom:18px;
+font-size:18px;
+}
+
+.footer p{
+font-size:14px;
+line-height:1.7;
+color:#b5b5b5;
+}
+
+.footer ul{list-style:none}
+
+.footer li{margin:10px 0;font-size:14px}
+
+.footer a{
+text-decoration:none;
+color:#bcbcbc;
+transition:0.2s;
+}
+
+.footer a:hover{color:#ffffff}
+
+.footer-newsletter input{
+padding:12px;
+width:100%;
+border:none;
+margin-top:10px;
+border-radius:4px;
+}
+
+.footer-newsletter button{
+margin-top:10px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:4px;
+background:#27ae60;
+color:white;
+cursor:pointer;
+}
+
+.footer-social{
+display:flex;
+gap:12px;
+margin-top:15px;
+}
+
+.footer-social span{
+background:#1a1a1a;
+padding:10px 14px;
+border-radius:6px;
+font-size:14px;
+cursor:pointer;
+}
+
+.footer-bottom{
+border-top:1px solid #2a2a2a;
+padding-top:25px;
+text-align:center;
+font-size:14px;
+color:#8a8a8a;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+.navbar{padding:15px 20px}
+
+.hero h1{font-size:34px}
+
+.search-container{width:90%}
+
+.section{padding:60px 20px}
+
+.types{padding:80px 20px}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+<h2>AccomLib</h2>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Properties</a></li>
+<li><a href="#">Landlords</a></li>
+<li><a href="#">Agents</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+<button>Login</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+<h1>
+Search and Find Your Perfect <span>Home</span>
+</h1>
+
+<div class="search-container">
+
+<select>
+<option>Status</option>
+<option>Rent</option>
+<option>Buy</option>
+</select>
+
+<input type="text" placeholder="City or Address">
+
+<select>
+<option>Property Type</option>
+<option>Apartment</option>
+<option>House</option>
+<option>Villa</option>
+</select>
+
+<button class="search-btn">Search</button>
+
+</div>
+
+</section>
+
+<!-- PROPERTY TYPES -->
+<section class="types">
+
+<h2 class="types-title">Browse by Property Type</h2>
+
+<div class="types-grid">
+
+<div class="type-card" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267')">
+<div class="type-overlay">
+<h3>Apartment</h3>
+<p>Modern apartments for city living.</p>
+</div>
+</div>
+
+<div class="type-card" style="background-image:url('https://images.unsplash.com/photo-1570129477492-45c003edd2be')">
+<div class="type-overlay">
+<h3>Family House</h3>
+<p>Perfect homes for families.</p>
+</div>
+</div>
+
+<div class="type-card" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c')">
+<div class="type-overlay">
+<h3>Luxury Villa</h3>
+<p>Premium villas with luxury amenities.</p>
+</div>
+</div>
+
+<div class="type-card" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c')">
+<div class="type-overlay">
+<h3>Town House</h3>
+<p>Multi-floor modern homes.</p>
+</div>
+</div>
+
+<div class="type-card" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6')">
+<div class="type-overlay">
+<h3>Condo</h3>
+<p>Modern condos with shared facilities.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- LATEST PROPERTIES -->
+<section class="section">
+
+<h2>Latest Properties</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6">
+<div class="card-body">
+<h3>Luxury Modern Villa</h3>
+<p class="location">Florida, USA</p>
+<div class="price">$2,300,000</div>
+<div class="features">
+<span>5 Beds</span>
+<span>3 Baths</span>
+<span>3500 sqft</span>
+</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+<div class="card-body">
+<h3>Family Apartment</h3>
+<p class="location">Chicago, USA</p>
+<div class="price">$450,000</div>
+<div class="features">
+<span>3 Beds</span>
+<span>2 Baths</span>
+<span>1200 sqft</span>
+</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6">
+<div class="card-body">
+<h3>Town House</h3>
+<p class="location">Los Angeles, USA</p>
+<div class="price">$980,000</div>
+<div class="features">
+<span>4 Beds</span>
+<span>3 Baths</span>
+<span>2100 sqft</span>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- LANDLORD CTA -->
+<section class="landlord">
+
+<h2>Are You a Landlord?</h2>
+<p>List your property and reach thousands of renters.</p>
+
+<br>
+
+<button>Add Property</button>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-grid">
+
+<div>
+<h3>AccomLib</h3>
+<p>
+AccomLib is a modern rental discovery platform designed to connect tenants, landlords, and property managers in one place.
+</p>
+
+<div class="footer-social">
+<span>FB</span>
+<span>IG</span>
+<span>TW</span>
+<span>YT</span>
+</div>
+
+</div>
+
+<div>
+<h3>Company</h3>
+<ul>
+<li><a href="#">About</a></li>
+<li><a href="#">Careers</a></li>
+<li><a href="#">Investors</a></li>
+<li><a href="#">Press</a></li>
+<li><a href="#">Blog</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Explore</h3>
+<ul>
+<li><a href="#">Apartments</a></li>
+<li><a href="#">Student Housing</a></li>
+<li><a href="#">Luxury Homes</a></li>
+<li><a href="#">Town Houses</a></li>
+<li><a href="#">Villas</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Support</h3>
+<ul>
+<li><a href="#">Help Center</a></li>
+<li><a href="#">Safety</a></li>
+<li><a href="#">Terms</a></li>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</div>
+
+<div class="footer-newsletter">
+<h3>Newsletter</h3>
+<p>Get the latest property listings and accommodation tips directly in your inbox.</p>
+
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 AccomLib — The Smart Way to Find Accommodation.
+</div>
+
+</footer>
+
+</body>
+</html>
